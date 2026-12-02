@@ -1,6 +1,6 @@
 # Git & GitHub Learning
 
-Hands-on practice repo from **Week 1 of my DevOps learning journey**. Every command here was run in Ubuntu (WSL), and the commit history in this repo is the proof. 🚀
+Hands-on practice repo from my **DevOps learning journey**. Every command here was run in Ubuntu (WSL), and the commit history in this repo is the proof. 🚀
 
 ## 📚 What I Practiced
 
@@ -58,9 +58,6 @@ git log --oneline --graph --all
 
 ![Git commit graph](git-graph.png)
 
-## ⏭️ Next
-
-Week 2: Linux & Shell Scripting 🐧
 
 ---
 ⭐ Part of my #LearningInPublic DevOps journey
