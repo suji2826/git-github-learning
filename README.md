@@ -36,6 +36,7 @@ git-github-learning/
 ├── config.txt        # used for merge conflict practice
 ├── monitor.sh        # used for stash practice
 ├── notes.txt         # used for interactive rebase practice
+├── git-graph.png     # commit graph screenshot
 ├── .gitignore
 └── README.md
 ```
@@ -54,6 +55,8 @@ git-github-learning/
 ```bash
 git log --oneline --graph --all
 ```
+
+![Git commit graph](git-graph.png)
 
 ## ⏭️ Next
 
