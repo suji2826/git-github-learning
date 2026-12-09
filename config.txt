@@ -1,1 +1,2 @@
 Env: production
+DEBUG=true
