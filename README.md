@@ -43,10 +43,11 @@ This is not a copy-paste notes repo. **Every command in this README was actually
 5. [Branching Strategies](#-branching-strategies)
 6. [This Repo's History, Explained](#-this-repos-history-explained)
 7. [Real Problems I Faced & How I Fixed Them](#-real-problems-i-faced--how-i-fixed-them)
-8. [Key Comparisons](#️-key-comparisons)
-9. [Best Practices I Follow](#-best-practices-i-follow)
-10. [Interview Questions](#-interview-questions)
-11. [Quick Cheat Sheet](#-quick-cheat-sheet)
+8. [Screenshots](#-screenshots)
+9. [Key Comparisons](#️-key-comparisons)
+10. [Best Practices I Follow](#-best-practices-i-follow)
+11. [Interview Questions](#-interview-questions)
+12. [Quick Cheat Sheet](#-quick-cheat-sheet)
 
 ---
 
@@ -93,6 +94,8 @@ ssh-keygen -t ed25519 -C "<github-email>"
 cat ~/.ssh/id_ed25519.pub        # add this public key in GitHub → Settings → SSH keys
 ssh -T git@github.com            # "Hi suji2826! You've successfully authenticated"
 ```
+
+
 
 > 🔐 **Learned:** GitHub no longer accepts account passwords for Git operations — use **SSH keys** or a **Personal Access Token**. Only the `.pub` key is shared; the private key never leaves the machine.
 
@@ -157,6 +160,7 @@ git add config.txt
 git commit -m "merge: resolve config conflict"
 ```
 
+
 > 💡 **Fast-forward vs 3-way merge:** if the target branch has no new commits, Git just moves the pointer forward (fast-forward). If both branches moved, Git creates a merge commit with two parents.
 
 ---
@@ -214,6 +218,7 @@ git commit --amend -m "docs: add practice notes"
 git push --force-with-lease
 ```
 
+
 > ⚠️ **Golden rule:** never rebase commits that others already pulled from a shared branch.
 
 ---
@@ -228,6 +233,7 @@ git cherry-pick f667848
 ```
 
 > 💡 The cherry-picked commit gets a **new hash** (`f667848` on `main` → `ae2d1ec` on `release/1.0`) because it is a new commit with a different parent.
+
 
 ---
 
@@ -268,6 +274,7 @@ git reflog                       # find the hash before the mistake
 git reset --hard <hash>          # bring it back
 ```
 
+
 ---
 
 ### 9. Tags & Releases
@@ -297,7 +304,8 @@ on:
     tags: ['v*']
 ```
 
-This repo has **`v1.0.0`** on `main` (published as a GitHub Release) and **`v0.9.1`** on `release/1.0`.
+This repo has **`v1.0.0`** and **`v1.1.0`** on `main` (both published as GitHub Releases) and **`v0.9.1`** on `release/1.0`.
+
 
 ---
 
@@ -316,6 +324,7 @@ flowchart LR
 ```
 
 Practiced in this repo with **PR #1 — `feat: add backup script`**.
+
 
 **Branch protection** (Settings → Branches) for `main`: require a PR before merging, require approvals, require status checks to pass — so nobody pushes untested code directly to production.
 
@@ -355,8 +364,6 @@ gitGraph
 
 ## 🧾 This Repo's History, Explained
 
-![Git commit graph](git-graph.png)
-
 ```mermaid
 gitGraph
     commit id: "e698f6c setup"
@@ -391,6 +398,11 @@ gitGraph
 | `f667848` → `ae2d1ec` | Hotfix **cherry-picked** to `release/1.0` (tagged `v0.9.1`) |
 | `087d32e` → `b2b0147` | Bad commit safely undone with **`git revert`** (tagged `v1.0.0`) |
 | *(reflog)* | Commits removed by a wrong `reset --hard`, **recovered with `git reflog`** |
+| `a1498e2` + `6de734d` → `351d7a0` | Second conflict demo on `app.conf`, **resolved manually** |
+| `21f482f` docs: add learning logs | Three `log:` commits **squashed** into one with `rebase -i` |
+| `2458219` → `5721f24` | Security patch **cherry-picked** from `main` to `release/1.0` |
+| `95f4206` → `fbf0b46` | Debug-mode commit undone with **`git revert`** |
+| `861872a` docs: add git tips | Removed with `reset --hard`, **recovered via `reflog`**, tagged `v1.1.0` |
 
 ```
 git-github-learning/
@@ -398,11 +410,16 @@ git-github-learning/
 │   ├── health.sh      # server health check
 │   ├── deploy.sh      # added on a feature branch (merge conflict demo)
 │   ├── backup.sh      # added through PR #1
-│   └── hotfix.sh      # cherry-picked to release/1.0
-├── config.txt         # merge conflict practice
+│   ├── hotfix.sh      # cherry-picked to release/1.0
+│   └── security-patch.sh  # cherry-picked to release/1.0
+├── config.txt         # merge conflict + revert practice
+├── app.conf           # second merge conflict practice
 ├── monitor.sh         # stash practice
 ├── notes.txt          # interactive rebase practice
+├── learning-log.md    # squash practice
+├── git-tips.md        # reflog recovery practice
 ├── git-graph.png      # commit graph screenshot
+├── screenshots/       # step-by-step proof of each concept
 ├── .gitignore
 └── README.md
 ```
@@ -466,6 +483,77 @@ The best learning came from things that went wrong:
 **Cause:** GitHub suggests a PR for any recently pushed branch with commits not in `main`.
 **Decision:** did **not** merge — in GitFlow a release branch stays separate, and the hotfix already existed on `main`.
 </details>
+
+---
+
+## 📸 Screenshots
+
+Every screenshot below is from this repository, captured while practicing.
+
+### 1. Setup & First Commit
+Initialised the repo, added `.gitignore` and a starter script, and made the first commit.
+
+![Setup & First Commit](screenshots/01-setup.png)
+
+### 2. SSH Authentication with GitHub
+Authenticated with GitHub using an ED25519 SSH key and verified the `origin` remote.
+
+![SSH Authentication with GitHub](screenshots/02-ssh-auth.png)
+
+### 3. Merge Conflict
+Two branches changed `config.txt`, so Git stopped the merge with a conflict.
+
+![Merge Conflict](screenshots/03-merge-conflict.png)
+
+### 4. Resolving a Conflict
+Read the conflict markers in `app.conf`, kept the correct value, and completed the merge commit.
+
+![Resolving a Conflict](screenshots/04-conflict-resolved.png)
+
+### 5. Pull Request Merged on GitHub
+Feature branch pushed, PR #1 opened and merged into `main`, branch deleted after merge.
+
+![Pull Request Merged on GitHub](screenshots/05-pull-request.png)
+
+### 6. Stash
+Shelved unfinished work with `git stash`, got a clean working tree, then restored it with `stash pop`.
+
+![Stash](screenshots/06-stash.png)
+
+### 7. Interactive Rebase (Squash)
+Squashed three `log:` commits into one clean commit with `git rebase -i HEAD~3`.
+
+![Interactive Rebase (Squash)](screenshots/07-rebase-squash.png)
+
+### 8. Cherry-pick a Fix
+Copied a security patch from `main` to `release/1.0`. Same message, new hash (`2458219` → `5721f24`).
+
+![Cherry-pick a Fix](screenshots/08-cherry-pick.png)
+
+### 9. Revert a Bad Commit
+Undid a mistake safely with `git revert`, keeping history intact.
+
+![Revert a Bad Commit](screenshots/09-revert.png)
+
+### 10. Reflog Recovery
+Deleted a commit with `reset --hard`, found it in `git reflog`, and brought it back.
+
+![Reflog Recovery](screenshots/10-reflog-recovery.png)
+
+### 11. Annotated Tags
+Release tags following semantic versioning, including a patch tag on `release/1.0`.
+
+![Annotated Tags](screenshots/11-tags.png)
+
+### 12. GitHub Releases
+Published `v1.0.0` and `v1.1.0` as GitHub Releases from the tags.
+
+![GitHub Releases](screenshots/12-github-release.png)
+
+### 13. Final Commit Graph
+The full history in one view: branches, merges, PR, cherry-picks, reverts and tags.
+
+![Final Commit Graph](git-graph.png)
 
 ---
 
