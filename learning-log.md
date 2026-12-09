@@ -1,0 +1,3 @@
+- learned stash
+- learned rebase
+- learned cherry-pick
